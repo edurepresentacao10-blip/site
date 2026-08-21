@@ -4,7 +4,7 @@ const workerUrl = new URL("../dist/server/index.js", import.meta.url);
 workerUrl.searchParams.set("build", String(Date.now()));
 const { default: worker } = await import(workerUrl.href);
 const response = await worker.fetch(
-  new Request(process.env.NEXT_PUBLIC_SITE_URL || "https://festilande.com.br/", {
+  new Request(process.env.NEXT_PUBLIC_SITE_URL || "https://festisland.com.br/", {
     headers: { accept: "text/html" },
   }),
   {
