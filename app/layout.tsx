@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://festilande.com.br"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://festisland.com.br"),
   title: "Fest Island Fantasias | Catálogo 2026",
   description: "Catálogo de fantasias Fest Island para lojistas e representantes.",
   icons: { icon: "/logo-festisland.png", shortcut: "/logo-festisland.png" },
