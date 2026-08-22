@@ -9,6 +9,10 @@ type Product = {
 };
 type CartItem = Product & { quantity: number; size: string };
 type Profile = { full_name: string; status: string; access_role: string; requested_account_type: string };
+type AccountType = "lojista" | "representante";
+
+const SALES_EMAIL = "vendasfestisland@gmail.com";
+const WHATSAPP_URL = "https://wa.me/5511945156313?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Fest%20Island.";
 
 const collections = [
   { id: "todos", label: "Todos", note: "Catálogo completo", tone: "green" },
@@ -19,7 +23,7 @@ const collections = [
 ];
 
 function codeSummary(value: string) {
-  return value.replace(/^C[ÓO]D(?:\.\s*ADT\.)?\s*:\s*/i, "").replace(/\s+/g, " ").trim();
+  return value.replace(/^C[ÓO]D(?:\.\s*ADT)?\.?\s*:?\s*/i, "").replace(/\s+/g, " ").trim();
 }
 function sizeSummary(value: string) {
   return value.replace(/^TAMANHOS?\s*:\s*/i, "").replace(/\s+/g, " ").trim() || "Grade sob consulta";
@@ -36,6 +40,7 @@ export default function CatalogApp({ products }: { products: Product[] }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [preferredAccountType, setPreferredAccountType] = useState<AccountType | undefined>();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [sessionEmail, setSessionEmail] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -95,9 +100,13 @@ export default function CatalogApp({ products }: { products: Product[] }) {
     setCart((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, ...patch } : item));
   }
   function startCheckout() {
-    if (!sessionEmail) { setCartOpen(false); setAuthOpen(true); setToast("Entre para enviar o pedido à fábrica."); return; }
-    if (profile?.status !== "approved") { setCartOpen(false); setAuthOpen(true); setToast("Seu cadastro precisa ser aprovado antes do primeiro pedido."); return; }
+    if (!sessionEmail) { setCartOpen(false); openAuth(); setToast("Entre para enviar o pedido à fábrica."); return; }
+    if (profile?.status !== "approved") { setCartOpen(false); openAuth(); setToast("Seu cadastro precisa ser aprovado antes do primeiro pedido."); return; }
     setCartOpen(false); setCheckoutOpen(true);
+  }
+  function openAuth(accountType?: AccountType) {
+    setPreferredAccountType(accountType);
+    setAuthOpen(true);
   }
   async function signOut() {
     await getSupabaseBrowserClient()?.auth.signOut();
@@ -107,12 +116,12 @@ export default function CatalogApp({ products }: { products: Product[] }) {
   return (
     <main>
       {toast && <div className="toast" role="status">{toast}</div>}
-      <div className="access-strip"><span>Catálogo público sem preços</span><span className="access-strip__detail">Valores e pedidos disponíveis após identificação</span></div>
+      <div className="access-strip"><span>Catálogo público sem preços.</span><span className="access-strip__detail">Valores e pedidos disponíveis após identificação.</span></div>
       <header className="site-header shell">
         <a className="brand" href="#inicio" aria-label="Fest Island - início"><img src="/logo-festisland.png" alt="Fest Island Fantasias" /></a>
         <nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#colecoes">Coleções</a><a href="#como-funciona">Como funciona</a></nav>
         <div className="header-actions">
-          {sessionEmail ? <button className="account-button" onClick={signOut} type="button"><span>{profile?.full_name?.charAt(0) || sessionEmail.charAt(0)}</span><b>{profile?.full_name || "Minha conta"}</b></button> : <button className="button button--ghost" onClick={() => setAuthOpen(true)} type="button">Entrar</button>}
+          {sessionEmail ? <button className="account-button" onClick={signOut} type="button"><span>{profile?.full_name?.charAt(0) || sessionEmail.charAt(0)}</span><b>{profile?.full_name || "Minha conta"}</b></button> : <button className="button button--ghost" onClick={() => openAuth()} type="button">Entrar</button>}
           <button className="button button--dark cart-button" onClick={() => setCartOpen(true)} type="button">Pedido <span>{totalItems}</span></button>
         </div>
       </header>
@@ -120,8 +129,8 @@ export default function CatalogApp({ products }: { products: Product[] }) {
       <section className="hero shell" id="inicio">
         <div className="hero-copy">
           <div className="eyebrow"><span /> Catálogo 2026</div><h1>Fantasias que fazem a festa acontecer.</h1>
-          <p>Encontre modelos para o ano inteiro, organize sua seleção e envie o pedido diretamente para a Fest Island.</p>
-          <div className="hero-actions"><a className="button button--yellow" href="#catalogo">Explorar catálogo <span>→</span></a><button className="text-link" onClick={() => setAuthOpen(true)} type="button">Sou representante <span>↗</span></button></div>
+          <p>Encontre modelos para o ano inteiro, organize sua seleção e envie o pedido diretamente à Fest Island.</p>
+          <div className="hero-actions"><a className="button button--yellow" href="#catalogo">Explorar catálogo <span>→</span></a><div className="commercial-access"><button className="text-link text-link--representative" onClick={() => openAuth("representante")} type="button">Sou representante <span>↗</span></button><button className="text-link text-link--retailer" onClick={() => openAuth("lojista")} type="button">Sou lojista <span>↗</span></button></div></div>
           <div className="hero-proof"><strong>{products.length}</strong><span>itens organizados em quatro coleções sazonais</span></div>
         </div>
         <div className="hero-visual" aria-label="Seleção de fantasias Fest Island">
@@ -147,7 +156,7 @@ export default function CatalogApp({ products }: { products: Product[] }) {
       </div></section>
 
       <section className="catalog-section" id="catalogo"><div className="shell">
-        <div className="section-heading"><div><div className="eyebrow eyebrow--dark"><span /> Catálogo completo</div><h2>Escolha sua próxima fantasia</h2></div><p className="catalog-note">Fotos e informações atualizadas dos catálogos 2026. Valores aparecem somente para cadastros aprovados.</p></div>
+        <div className="section-heading"><div><div className="eyebrow eyebrow--dark"><span /> Catálogo completo</div><h2>Escolha sua próxima fantasia</h2></div><p className="catalog-note">Fotos e informações atualizadas dos catálogos de 2026. Os valores são exibidos somente para cadastros aprovados.</p></div>
         <div className="catalog-toolbar">
           <label className="search-field"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Busque por nome ou código" aria-label="Buscar no catálogo" /></label>
           <div className="filter-pills" aria-label="Filtrar coleção">{collections.map((item) => <button className={collection === item.id ? "active" : ""} onClick={() => setCollection(item.id)} type="button" key={item.id}>{item.label}<span>{counts[item.id]}</span></button>)}</div>
@@ -165,11 +174,12 @@ export default function CatalogApp({ products }: { products: Product[] }) {
         <div><div className="eyebrow"><span /> Pedido simples</div><h2>Da escolha até a fábrica em poucos passos.</h2><p>O catálogo fica aberto para consulta. O envio de pedidos e os valores são reservados a cadastros comerciais aprovados.</p></div>
         <ol><li><span>01</span><div><b>Explore o catálogo</b><p>Pesquise modelos, códigos e coleções sem precisar entrar.</p></div></li><li><span>02</span><div><b>Monte sua seleção</b><p>Adicione itens, informe tamanhos e quantidades.</p></div></li><li><span>03</span><div><b>Identifique sua empresa</b><p>Entre como representante ou cadastre seu CNPJ de lojista.</p></div></li><li><span>04</span><div><b>Envie à Fest Island</b><p>O pedido chega organizado para conferência da fábrica.</p></div></li></ol>
       </div></section>
-      <section className="business-cta"><div className="shell"><div><span>Venda com a Fest Island</span><h2>Representante ou lojista?</h2><p>Acesse seu canal exclusivo para consultar condições comerciais e enviar pedidos.</p></div><button className="button button--yellow" onClick={() => setAuthOpen(true)} type="button">Acessar área comercial <span>→</span></button></div></section>
-      <footer><div className="shell"><img src="/logo-festisland.png" alt="Fest Island Fantasias" /><p>Catálogo de fantasias para lojistas e representantes.</p><span>© 2026 Fest Island Fantasias</span></div></footer>
+      <section className="business-cta"><div className="shell"><div><span>Venda com a Fest Island</span><h2>Representante ou lojista?</h2><p>Acesse seu canal exclusivo para consultar condições comerciais e enviar pedidos.</p></div><button className="button button--yellow" onClick={() => openAuth()} type="button">Acessar área comercial <span>→</span></button></div></section>
+      <footer><div className="shell footer-grid"><div className="footer-brand"><img src="/logo-festisland.png" alt="Fest Island Fantasias" /><p>Catálogo de fantasias para lojistas e representantes.</p></div><address><b>Fest Island Fantasias</b><span>Rua José Félix Alves Pacheco, 323</span><span>Vila Serralheiro</span></address><div className="footer-contact"><a href={"mailto:" + SALES_EMAIL}>{SALES_EMAIL}</a><a href="tel:+5511945156313">(11) 94515-6313</a><a className="footer-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Conversar pelo WhatsApp <span>↗</span></a></div><span className="footer-copyright">© 2026 Fest Island Fantasias</span></div></footer>
+      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Conversar com a Fest Island pelo WhatsApp"><span aria-hidden="true">WA</span><b>WhatsApp</b></a>
 
       {cartOpen && <CartDrawer cart={cart} onClose={() => setCartOpen(false)} onChange={updateItem} onRemove={(index) => setCart((current) => current.filter((_item, itemIndex) => itemIndex !== index))} onCheckout={startCheckout} />}
-      {authOpen && <AuthModal email={sessionEmail} profile={profile} onClose={() => setAuthOpen(false)} onAuthenticated={(message) => { setToast(message); setAuthOpen(false); }} />}
+      {authOpen && <AuthModal email={sessionEmail} profile={profile} initialAccountType={preferredAccountType} onClose={() => setAuthOpen(false)} onAuthenticated={(message) => { setToast(message); setAuthOpen(false); }} />}
       {checkoutOpen && <CheckoutModal cart={cart} onClose={() => setCheckoutOpen(false)} onSuccess={(message) => { setCart([]); setCheckoutOpen(false); setToast(message); }} />}
     </main>
   );
@@ -179,9 +189,9 @@ function ModalShell({ title, subtitle, onClose, children }: { title: string; sub
   return <div className="modal-backdrop" onMouseDown={onClose}><section className="modal-card" onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}><button className="modal-close" onClick={onClose} type="button">×</button><div className="modal-heading"><img src="/logo-festisland.png" alt="" /><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{children}</section></div>;
 }
 
-function AuthModal({ email, profile, onClose, onAuthenticated }: { email: string; profile: Profile | null; onClose: () => void; onAuthenticated: (message: string) => void }) {
-  const [mode, setMode] = useState<"login" | "register">("login");
-  const [accountType, setAccountType] = useState<"lojista" | "representante">("lojista");
+function AuthModal({ email, profile, initialAccountType, onClose, onAuthenticated }: { email: string; profile: Profile | null; initialAccountType?: AccountType; onClose: () => void; onAuthenticated: (message: string) => void }) {
+  const [mode, setMode] = useState<"login" | "register">(initialAccountType ? "register" : "login");
+  const [accountType, setAccountType] = useState<AccountType>(initialAccountType || "lojista");
   const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
   if (email) return <ModalShell title="Sua área comercial" subtitle={email} onClose={onClose}><div className={"approval-status approval-status--" + (profile?.status || "pending")}><span>{profile?.status === "approved" ? "✓" : "⌛"}</span><div><b>{profile?.status === "approved" ? "Cadastro aprovado" : "Cadastro em análise"}</b><p>{profile?.status === "approved" ? "Você já pode enviar pedidos à fábrica." : "A Fest Island irá validar seus dados antes de liberar valores e pedidos."}</p></div></div><button className="button button--dark button--wide" onClick={onClose} type="button">Voltar ao catálogo</button></ModalShell>;
 
@@ -230,7 +240,12 @@ function CheckoutModal({ cart, onClose, onSuccess }: { cart: CartItem[]; onClose
     if (orderError || !order) { setError("Não foi possível enviar. Confirme se seu cadastro já foi aprovado."); setBusy(false); return; }
     const { error: itemError } = await supabase.from("order_items").insert(cart.map((item) => ({ order_id: order.id, product_id: item.id, product_name: item.name, product_code: codeSummary(item.codes), size: item.size || null, quantity: item.quantity })));
     if (itemError) { setError("O pedido foi aberto, mas os itens precisam ser reenviados. Fale com a Fest Island."); setBusy(false); return; }
-    onSuccess("Pedido " + order.id.slice(0, 8).toUpperCase() + " enviado à fábrica.");
+    const orderCode = order.id.slice(0, 8).toUpperCase();
+    const { error: emailError } = await supabase.functions.invoke("send-order-email", { body: { order_id: order.id } });
+    onSuccess(emailError
+      ? "Pedido " + orderCode + " enviado à fábrica. A cópia por e-mail está pendente de configuração."
+      : "Pedido " + orderCode + " enviado à fábrica e copiado para " + SALES_EMAIL + ".");
   }
   return <ModalShell title="Confirmar envio do pedido" subtitle="Revise a identificação do cliente antes de enviar à fábrica." onClose={onClose}><div className="checkout-summary"><span>{cart.length} modelos</span><b>{cart.reduce((sum, item) => sum + item.quantity, 0)} peças</b></div><form className="auth-form" onSubmit={submit}><label><span>Cliente / razão social</span><input name="customer_name" required /></label><label><span>CNPJ do cliente</span><input name="customer_cnpj" onChange={(event) => event.currentTarget.value = formatCnpj(event.currentTarget.value)} /></label><label><span>Observações</span><textarea name="notes" rows={4} placeholder="Condições, prazo, endereço ou observações do pedido" /></label>{error && <p className="form-error">{error}</p>}<button className="button button--yellow button--wide" disabled={busy} type="submit">{busy ? "Enviando..." : "Enviar pedido à Fest Island"}</button></form></ModalShell>;
 }
+

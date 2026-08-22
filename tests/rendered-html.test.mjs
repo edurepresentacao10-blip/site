@@ -20,6 +20,11 @@ test("renders the public Fest Island catalog without prices", async () => {
   assert.match(html, /Fest Island Fantasias/);
   assert.match(html, /Catálogo público sem preços/);
   assert.match(html, /Fantasias que fazem a festa acontecer/);
+  assert.match(html, /Sou representante/);
+  assert.match(html, /Sou lojista/);
+  assert.match(html, /vendasfestisland@gmail\.com/);
+  assert.match(html, /Rua José Félix Alves Pacheco, 323/);
+  assert.match(html, /5511945156313/);
   assert.match(html, /Montar|Pedido/);
   assert.doesNotMatch(html, /R\$\s*\d/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|react-loading-skeleton/);
@@ -34,8 +39,10 @@ test("catalog data includes all four source collections and no prices", async ()
   assert.equal(counts.halloween.length, 57);
   assert.equal(counts.junino.length, 35);
   assert.equal(counts.natal.length, 22);
+  assert.equal(products.find((product) => product.codes === "CÓD.: 8873")?.name, "Papai Noel Veludo Molhado com Polaina");
   assert.doesNotMatch(JSON.stringify(products), /R\$|VALOR|POR\s*:|DE\s*:/i);
   await readFile(new URL("../public/logo-festisland.png", import.meta.url));
-  await readFile(new URL("../public/og.png", import.meta.url));
+  await readFile(new URL("../public/og-vibrante.webp", import.meta.url));
   assert.ok(root);
 });
+

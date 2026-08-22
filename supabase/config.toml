@@ -1,0 +1,5 @@
+project_id = "atxuxdhqpjersnkasnmv"
+
+[functions.send-order-email]
+verify_jwt = true
+

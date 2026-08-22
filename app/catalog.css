@@ -9,3 +9,31 @@ footer{padding:38px 0;background:#fff}footer .shell{display:grid;grid-template-c
 .modal-backdrop{padding:25px;display:grid;place-items:center;overflow:auto}.modal-card{position:relative;width:min(570px,100%);max-height:calc(100vh - 50px);padding:28px;border-radius:27px;overflow:auto;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.22)}.modal-close{position:absolute;right:20px;top:20px}.modal-heading img{width:130px}.modal-heading h2{margin:18px 0 6px;font-size:30px;letter-spacing:-.045em}.modal-heading p{margin:0 45px 20px 0;color:#7c847e;font-size:12px;line-height:1.5}.auth-tabs{margin:20px 0;padding:4px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;background:#f0f1ed}.auth-tabs button{height:40px;border:0;border-radius:9px;background:transparent;font-size:11px;font-weight:900;cursor:pointer}.auth-tabs button.active{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.06)}.auth-form{display:flex;flex-direction:column;gap:13px}.auth-form label{display:flex;flex-direction:column;gap:6px}.auth-form label>span{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}.auth-form input,.auth-form textarea{width:100%;padding:12px 13px;border:1px solid #dce1dc;border-radius:11px;outline:0;background:#fff;font-size:13px}.auth-form input:focus,.auth-form textarea:focus{border-color:var(--green)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-wide{grid-column:1/-1}.account-type{display:grid;grid-template-columns:1fr 1fr;gap:9px}.account-type button{padding:13px;border:1px solid #dce1dc;border-radius:13px;display:flex;flex-direction:column;align-items:flex-start;background:#fff;cursor:pointer}.account-type button.active{border-color:var(--green);background:#ecf8f1}.account-type button b{font-size:13px}.account-type button span{margin-top:2px;color:#858d87;font-size:9px}.form-error{margin:0;padding:10px;border-radius:9px;background:#fff0ef;color:#a43f37;font-size:11px}.approval-status{margin:25px 0;padding:20px;border-radius:17px;display:flex;gap:14px;background:#fff7d7}.approval-status>span{font-size:25px}.approval-status b{font-size:15px}.approval-status p{margin:5px 0 0;color:#7b7765;font-size:11px;line-height:1.5}.approval-status--approved{background:#e7f7ee}.checkout-summary{margin:20px 0;padding:14px 16px;border-radius:13px;display:flex;justify-content:space-between;background:#eaf6ef;font-size:12px}.checkout-summary b{font-size:16px}
 @media(max-width:900px){.collection-grid{grid-template-columns:repeat(2,1fr)}.how-grid{grid-template-columns:1fr;gap:45px}.business-cta .shell{align-items:flex-start;flex-direction:column}footer .shell{grid-template-columns:1fr}footer p{margin:0}.catalog-toolbar{align-items:stretch;flex-direction:column}.search-field{min-width:0}.filter-pills{padding-bottom:2px}}
 @media(max-width:560px){.account-button b{display:none}.collection-grid{grid-template-columns:1fr 1fr;gap:9px}.collection-card{min-height:235px;padding:13px;border-radius:18px}.collection-card__count{font-size:8px}.collection-card__copy{left:13px;bottom:13px}.collection-card__copy b{font-size:18px}.collection-card__copy small{display:none}.collection-card__arrow{right:10px;bottom:10px;width:30px;height:30px}.catalog-note{display:none}.catalog-section,.collection-section{padding-block:60px}.catalog-toolbar{margin-top:20px}.filter-pills button{padding:0 10px}.business-cta h2{font-size:35px}.modal-backdrop{padding:0;align-items:end}.modal-card{max-height:92vh;padding:23px;border-radius:24px 24px 0 0}.form-grid{grid-template-columns:1fr}.field-wide{grid-column:auto}.cart-list{padding-inline:16px}.cart-drawer>header,.cart-drawer>footer{padding-inline:18px}.cart-item{grid-template-columns:90px 1fr}.cart-item>img{width:90px;height:110px}.quantity{position:static;margin-top:10px}}
+
+/* Cores vibrantes, contato e rodapé */
+.collection-section{background:linear-gradient(180deg,#fff7dd,#f5f0ff)}
+.collection-card{box-shadow:0 18px 40px rgba(37,38,36,.1);transition:transform .25s ease,box-shadow .25s ease}
+.collection-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(37,38,36,.15)}
+.collection-card--blue{background:linear-gradient(145deg,#43d4ef,#c5f6ff)}
+.collection-card--yellow{background:linear-gradient(145deg,#ffd735,#ff9f1c)}
+.collection-card--purple{background:linear-gradient(145deg,#9b6cff,#e2ceff)}
+.collection-card--red{background:linear-gradient(145deg,#ff5b70,#ffbd55)}
+.how-section{background:linear-gradient(135deg,#d8fbe8,#fff4b9)}
+.business-cta{background:linear-gradient(110deg,#123e2a 0%,#007c47 48%,#7447e8 125%)}
+footer{padding:46px 0}
+footer .footer-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:start;gap:36px}
+footer img{width:155px}
+.footer-brand p{max-width:240px;margin:14px 0 0;color:#6f7b73;font-size:12px;line-height:1.55}
+footer address{display:flex;flex-direction:column;gap:5px;font-style:normal}
+footer address b{margin-bottom:5px;font-size:13px}
+footer address span,.footer-contact a,.footer-copyright{color:#6f7b73;font-size:12px}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.footer-contact>a:not(.footer-whatsapp):hover{text-decoration:underline}
+.footer-whatsapp{margin-top:5px;padding:9px 13px;border-radius:999px;background:#d9f8e8;color:var(--green-dark)!important;font-weight:900}
+.footer-copyright{grid-column:1/-1;padding-top:22px;border-top:1px solid #e8ece9}
+.whatsapp-float{position:fixed;z-index:60;right:22px;bottom:22px;padding:9px 15px 9px 9px;border-radius:999px;display:flex;align-items:center;gap:9px;background:#18c96e;color:#fff;box-shadow:0 15px 38px rgba(0,112,61,.28);font-size:12px;font-weight:900;transition:transform .2s ease,background .2s ease}
+.whatsapp-float>span{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#008f4c;font-size:10px}
+.whatsapp-float:hover{background:#08ad5b;transform:translateY(-2px)}
+@media(max-width:900px){footer .footer-grid{grid-template-columns:1fr 1fr}footer .footer-brand,footer .footer-copyright{grid-column:1/-1}}
+@media(max-width:560px){footer .footer-grid{grid-template-columns:1fr}.footer-contact{margin-top:4px}.whatsapp-float{right:12px;bottom:12px}.whatsapp-float b{display:none}.whatsapp-float{padding:7px}}
+
