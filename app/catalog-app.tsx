@@ -12,6 +12,7 @@ type Profile = { full_name: string; status: string; access_role: string; request
 type AccountType = "lojista" | "representante";
 
 const SALES_EMAIL = "vendasfestisland@gmail.com";
+const AUTH_REDIRECT_URL = "https://festisland.com.br/";
 const WHATSAPP_URL = "https://wa.me/5511945156313?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Fest%20Island.";
 
 const collections = [
@@ -205,7 +206,7 @@ function AuthModal({ email, profile, initialAccountType, onClose, onAuthenticate
     } else {
       const cnpj = cnpjDigits(String(form.get("cnpj")));
       if (cnpj.length !== 14) { setError("Informe um CNPJ com 14 números."); setBusy(false); return; }
-      const { error: authError } = await supabase.auth.signUp({ email: String(form.get("email")), password: String(form.get("password")), options: { data: {
+      const { error: authError } = await supabase.auth.signUp({ email: String(form.get("email")), password: String(form.get("password")), options: { emailRedirectTo: AUTH_REDIRECT_URL, data: {
         full_name: String(form.get("full_name")), phone: String(form.get("phone")), company_name: String(form.get("company_name")), trade_name: String(form.get("trade_name")),
         cnpj, state_registration: String(form.get("state_registration")), city: String(form.get("city")), state: String(form.get("state")), requested_account_type: accountType,
       } } });
@@ -248,4 +249,3 @@ function CheckoutModal({ cart, onClose, onSuccess }: { cart: CartItem[]; onClose
   }
   return <ModalShell title="Confirmar envio do pedido" subtitle="Revise a identificação do cliente antes de enviar à fábrica." onClose={onClose}><div className="checkout-summary"><span>{cart.length} modelos</span><b>{cart.reduce((sum, item) => sum + item.quantity, 0)} peças</b></div><form className="auth-form" onSubmit={submit}><label><span>Cliente / razão social</span><input name="customer_name" required /></label><label><span>CNPJ do cliente</span><input name="customer_cnpj" onChange={(event) => event.currentTarget.value = formatCnpj(event.currentTarget.value)} /></label><label><span>Observações</span><textarea name="notes" rows={4} placeholder="Condições, prazo, endereço ou observações do pedido" /></label>{error && <p className="form-error">{error}</p>}<button className="button button--yellow button--wide" disabled={busy} type="submit">{busy ? "Enviando..." : "Enviar pedido à Fest Island"}</button></form></ModalShell>;
 }
-
